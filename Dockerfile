@@ -9,7 +9,7 @@ RUN apt-get update && \
 
 ENV DATA_DIR="/serverdata"
 ENV STEAMCMD_DIR="${DATA_DIR}/steamcmd"
-ENV SERVER_DIR="${DATA_DIR}"
+ENV SERVER_DIR="${DATA_DIR}/serverfiles"
 ENV GAME_ID="template"
 ENV SERVER_NAME="StormForge Docker"
 ENV WORLD_NAME="world1"
