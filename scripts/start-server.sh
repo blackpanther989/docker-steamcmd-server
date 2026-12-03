@@ -55,7 +55,7 @@ else
 fi
 
 export WINEARCH=wow64
-export WINEPREFIX=/serverdata/WINE64
+export WINEPREFIX="${SERVER_DIR}/WINE64"
 echo "---Checking if WINE workdirectory is present---"
 if [ ! -d ${SERVER_DIR}/WINE64 ]; then
 	echo "---WINE workdirectory not found, creating please wait...---"
