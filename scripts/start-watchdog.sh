@@ -1,5 +1,5 @@
 #!/bin/bash
-killpid="$(pidof VRisingServer.exe)"
+killpid="$(pidof StormforgeServer.exe)"
 while true
 do
 	tail --pid=$killpid -f /dev/null
