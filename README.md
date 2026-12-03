@@ -17,6 +17,7 @@ This Docker will download and install SteamCMD. It will also install V Rising an
 | SERVER_NAME | Enter your preferred server name. | V Rising Docker |
 | WORLD_NAME | Enter your prefered world name. | world1 |
 | GAME_PARAMS | Enter additional game startup parameters if needed, otherwise leave empty. | empty |
+| WINEDEBUG | Wine debug channels written to the container logs. Defaults to `+seh,+loaddll`; set to `-all` to disable Wine debug messages. | +seh,+loaddll |
 | ENABLE_BEPINEX | If you want to enable BepInEx for V Rising set this variable to 'true' (without quotes). For more help please refer to this site: [Click](https://v-rising.thunderstore.io/package/BepInEx/BepInExPack_V_Rising/) | empty |
 | UID | User Identifier | 99 |
 | GID | Group Identifier | 100 |
@@ -24,6 +25,12 @@ This Docker will download and install SteamCMD. It will also install V Rising an
 | VALIDATE | Validates the game data | true |
 | USERNAME | Leave blank for anonymous login | blank |
 | PASSWRD | Leave blank for anonymous login | blank |
+
+## Wine startup diagnostics
+
+Wine's `+seh` and `+loaddll` channels are enabled by default to log exception details and DLL loading decisions. The startup output also includes the Wine version, whether `UnityPlayer.dll` is in the server directory, and the server process exit status. These messages are available in the container logs; increase detail by adding more Wine channels to `WINEDEBUG` (for example, `+seh,+loaddll,+module`), or set `WINEDEBUG=-all` to turn off Wine debug messages.
+
+An error such as `UnityPlayer.dll failed to initialize` with status `c0000005` is the primary failure to investigate. The `winebth` service-start message may be unrelated to the game, and an X connection shutdown printed after Wine exits can be Xvfb cleanup rather than the cause. The additional DLL and exception logs may help narrow down the failure, but do not guarantee that the server is compatible with Wine.
 
 ## Run example
 ```

@@ -15,6 +15,7 @@ ENV SERVER_NAME="StormForge Docker"
 ENV WORLD_NAME="world1"
 ENV GAME_NAME="template"
 ENV GAME_PARAMS="template"
+ENV WINEDEBUG="+seh,+loaddll"
 ENV GAME_PORT=8017
 ENV VALIDATE=""
 ENV UMASK=000

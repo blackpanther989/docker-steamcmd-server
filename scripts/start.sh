@@ -37,5 +37,6 @@ killpid="$!"
 while true
 do
 	wait $killpid
-	exit 0;
+	server_status=$?
+	exit ${server_status}
 done

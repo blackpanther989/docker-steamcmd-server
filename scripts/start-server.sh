@@ -78,9 +78,22 @@ find /tmp -name ".X99*" -exec rm -f {} \; > /dev/null 2>&1
 chmod -R ${DATA_PERM} ${DATA_DIR}
 echo "---Server ready---"
 
+echo "---Wine diagnostics---"
+wine --version
+echo "WINEDEBUG=${WINEDEBUG:-+seh,+loaddll}"
+if [ -f "${SERVER_DIR}/UnityPlayer.dll" ]; then
+	echo "UnityPlayer.dll found: ${SERVER_DIR}/UnityPlayer.dll"
+else
+	echo "UnityPlayer.dll not found in the server root: ${SERVER_DIR}"
+fi
+
 echo "---Start Server---"
 cd ${SERVER_DIR}
-exec xvfb-run --auto-servernum --server-args='-screen 0 640x480x24:32' wine "${SERVER_DIR}/StormforgeServer.exe"
-sleep 5
-/opt/scripts/start-watchdog.sh &
+xvfb-run --auto-servernum --server-args='-screen 0 640x480x24:32' wine "${SERVER_DIR}/StormforgeServer.exe"
+wine_status=$?
+echo "---Wine/Stormforge process exited with status ${wine_status}---"
+if [ "${wine_status}" -ne 0 ]; then
+	echo "---Review the Wine exception and DLL-load messages above. An X connection shutdown after this can be Xvfb teardown, not the original failure.---"
+fi
+exit "${wine_status}"
 #tail -n +0 -f ${SERVER_DIR}/logs/StormforgeServer.log
