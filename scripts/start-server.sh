@@ -80,7 +80,7 @@ echo "---Server ready---"
 
 echo "---Start Server---"
 cd ${SERVER_DIR}
-xvfb-run --auto-servernum --server-args='-screen 0 640x480x24:32' wine64 ${SERVER_DIR}/StormforgeServer.exe >/dev/null 2>&1 &
+exec xvfb-run --auto-servernum --server-args='-screen 0 640x480x24:32' wine64 "${SERVER_DIR}/StormforgeServer.exe"
 sleep 5
 /opt/scripts/start-watchdog.sh &
 #tail -n +0 -f ${SERVER_DIR}/logs/StormforgeServer.log
