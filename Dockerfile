@@ -9,14 +9,13 @@ RUN apt-get update && \
 
 ENV DATA_DIR="/serverdata"
 ENV STEAMCMD_DIR="${DATA_DIR}/steamcmd"
-ENV SERVER_DIR="${DATA_DIR}/serverfiles"
+ENV SERVER_DIR="${DATA_DIR}"
 ENV GAME_ID="template"
-ENV SERVER_NAME="V Rising Docker"
+ENV SERVER_NAME="StormForge Docker"
 ENV WORLD_NAME="world1"
 ENV GAME_NAME="template"
 ENV GAME_PARAMS="template"
-ENV GAME_PORT=27015
-ENV ENABLE_BEPINEX=""
+ENV GAME_PORT=8017
 ENV VALIDATE=""
 ENV UMASK=000
 ENV UID=99
