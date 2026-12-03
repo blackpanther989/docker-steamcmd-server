@@ -33,5 +33,7 @@ RUN mkdir -p "$DATA_DIR" "$STEAMCMD_DIR" "$SERVER_DIR" && \
 ADD /scripts/ /opt/scripts/
 RUN chmod -R 770 /opt/scripts/
 
+EXPOSE 8017/udp
+
 #Server Start
 ENTRYPOINT ["/opt/scripts/start.sh"]
